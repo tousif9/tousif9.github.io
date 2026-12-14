@@ -1,0 +1,95 @@
+/* Identity kit: Inter + JetBrains Mono; #047857 main, #0F172A text, #FAFAF7 background */
+:root {
+  --green: #047857;
+  --ink: #0F172A;
+  --muted: rgba(15, 23, 42, 0.72);
+  --bg: #FAFAF7;
+  --line: #E5E7EB;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header.wrap { padding-top: 32px; }
+
+.logo { display: block; height: 32px; width: auto; }
+
+main.wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-ligatures: none;
+  font-size: 14px;
+  color: var(--green);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(30px, 6vw, 46px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lead { margin: 0 0 28px; color: var(--muted); max-width: 600px; }
+
+.links { margin: 0; }
+
+.links a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(4, 120, 87, 0.3);
+}
+
+.links a:hover, .links a:focus-visible { border-bottom-color: var(--green); }
+
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 2px; }
+
+footer.wrap {
+  padding-top: 20px;
+  padding-bottom: 28px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+footer p { margin: 0; }
