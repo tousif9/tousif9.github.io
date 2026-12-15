@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What happens when you press Send on my contact form · Tousif Akhand</title>
+  <meta name="description" content="What a backend is, what my contact form does and how a message travels from my page to my inbox.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="wrap">
+    <a href="../" aria-label="Tousif Akhand, home"><img src="../assets/logo-wordmark.svg" alt="Tousif Akhand" class="logo" width="187" height="32"></a>
+  </header>
+
+  <main class="wrap post">
+    <p class="status">16 December 2026 · 4 min read</p>
+    <h1>What happens when you press Send on my contact form</h1>
+    <p class="lead">What a backend is, what my contact form does and how your message travels from my page to my inbox.</p>
+
+    <h2>What a backend is</h2>
+    <p>To begin with, every website has two halves. The <b>frontend</b> is everything you see: the text, the buttons and the form. It runs in your browser. The <b>backend</b> is the part you don't see. It's code running on a server that receives data, checks it, does something with it (saves it, sends it on, asks a model about it) and sends back an answer.</p>
+    <p>My site is static. GitHub Pages only hands out files, the same files to everyone. It can't run any code when you press a button. So a form on my site needs a backend somewhere else to receive what you type.</p>
+
+    <h2>What my feature does</h2>
+    <p>The <a href="../#contact">contact form</a> on my home page lets you write your name, your email and a message. When you press <b>Send message</b>, the message arrives in my Gmail inbox and the page tells you it worked, without reloading.</p>
+    <p>For the backend I use <b>Web3Forms</b>, a hosted form service with a free plan of 250 messages a month. I didn't write its server. My work was wiring my page to it correctly and handling every answer it can give.</p>
+
+    <h2>How the data flows</h2>
+    <svg class="flow" viewBox="0 0 712 190" role="img" aria-label="Your browser sends the form as JSON to api.web3forms.com, which emails it to my Gmail and sends a success answer back to the browser.">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#047857"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">
+        <rect x="4" y="40" width="170" height="70" rx="10" fill="#fff" stroke="#047857" stroke-width="2"/>
+        <text x="89" y="70" font-weight="700">Your browser</text>
+        <text x="89" y="92" font-size="12" fill="#475569">my page + my JavaScript</text>
+
+        <rect x="271" y="40" width="170" height="70" rx="10" fill="#fff" stroke="#047857" stroke-width="2"/>
+        <text x="356" y="70" font-weight="700">Web3Forms server</text>
+        <text x="356" y="92" font-size="12" fill="#475569">the backend</text>
+
+        <rect x="538" y="40" width="170" height="70" rx="10" fill="#fff" stroke="#047857" stroke-width="2"/>
+        <text x="623" y="70" font-weight="700">My Gmail inbox</text>
+        <text x="623" y="92" font-size="12" fill="#475569">where I read it</text>
+
+        <line x1="176" y1="62" x2="268" y2="62" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="222" y="30" font-size="12">1. HTTPS POST</text>
+        <text x="222" y="46" font-size="12">(JSON)</text>
+
+        <line x1="443" y1="75" x2="535" y2="75" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="489" y="60" font-size="12">2. email</text>
+
+        <path d="M356,112 L356,150 L89,150 L89,114" fill="none" stroke="#047857" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+        <text x="222" y="172" font-size="12">3. answer: {"success": true, "message": ...}</text>
+      </g>
+    </svg>
+    <ol>
+      <li><b>Your browser checks the form first.</b> The name, email and message are required, and the email must look like an email. If something is missing, nothing is sent.</li>
+      <li><b>My JavaScript takes over.</b> It stops the normal page reload and turns the fields into one JSON object. It also adds three hidden fields: my <b>access key</b>, the email subject and the sender name.</li>
+      <li><b>The request travels to the backend.</b> The browser sends a <code>POST</code> request to <code>https://api.web3forms.com/submit</code>. Because it's HTTPS, the message is encrypted on the way.</li>
+      <li><b>The backend checks it.</b> Web3Forms looks up which inbox my access key belongs to, checks the fields and runs its spam check.</li>
+      <li><b>The backend sends the email.</b> The message arrives in my Gmail. The reply-to address is set to yours, so when I press Reply in Gmail, my answer goes straight to you.</li>
+      <li><b>The backend answers.</b> It sends back a small JSON answer with <code>success</code> (true or false) and a <code>message</code>.</li>
+      <li><b>My page shows the result.</b> My JavaScript reads the answer. On success it thanks you and clears the form. On failure, or if the connection drops, it shows the error and my email address, so your message is never lost silently.</li>
+    </ol>
+
+    <h2>Why the access key can be public</h2>
+    <p>Last week I put an AI model behind my Task API, and that API key had to stay secret: anyone holding it could spend my quota on any request. This access key is different. It's written in my page's HTML on purpose, because all it can do is deliver messages to my inbox. Someone who copies it can send me a message, which the form already lets them do. They can't read my email or change my settings.</p>
+
+    <h2>What my site keeps</h2>
+    <p>Nothing. My site has no database, so it doesn't store your name, email or message. The message goes from your browser to Web3Forms and then to my inbox. Only I read it. I use your email only to reply.</p>
+
+    <h2>What I'd build next</h2>
+    <p>This uses someone else's backend, which is the right choice for one simple form. If I needed more, such as saving messages or sorting them, I would write my own small FastAPI endpoint like the ones in my Task API. It would check the fields, store the message and send the email. Then I would also own the parts Web3Forms handles for me today: spam, rate limits and keeping the email password secret.</p>
+
+    <p class="links"><a href="../">← Back to home</a></p>
+  </main>
+
+  <footer class="wrap">
+    <p>© 2026 Tousif Akhand</p>
+  </footer>
+</body>
+</html>

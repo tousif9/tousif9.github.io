@@ -159,3 +159,30 @@ code {
   padding: 1px 5px;
   border-radius: 4px;
 }
+
+/* ---------- Contact form ---------- */
+.lead.small { font-size: 16px; margin-bottom: 16px; }
+.contact { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
+.contact label { font-size: 14px; font-weight: 600; margin-top: 8px; }
+.contact input, .contact textarea {
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.contact textarea { resize: vertical; }
+.contact input:focus, .contact textarea:focus { outline: 3px solid rgba(4, 120, 87, 0.35); border-color: var(--green); }
+.contact .button { align-self: flex-start; margin-top: 14px; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.contact .button:disabled { opacity: 0.6; cursor: wait; }
+.form-status { margin: 8px 0 0; font-size: 15px; min-height: 1.6em; color: var(--muted); }
+.form-status.ok { color: var(--green); font-weight: 600; }
+.form-status.error { color: #B91C1C; font-weight: 600; }
+.fallback { font-size: 15px; color: var(--muted); margin: 16px 0 0; }
+.fallback a { color: var(--green); }
+
+/* Data-flow diagram in the contact form post */
+.flow { width: 100%; height: auto; margin: 8px 0 4px; }
+.post p a { color: var(--green); font-weight: 600; }
