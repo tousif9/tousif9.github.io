@@ -19,11 +19,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-16">
+  <link rel="stylesheet" href="style.css?v=2026-12-16b">
 </head>
 <body>
-  <header class="wrap">
+  <header class="wrap site-header">
     <a href="/" aria-label="Tousif Akhand, home"><img src="assets/logo-wordmark.svg" alt="Tousif Akhand" class="logo" width="187" height="32"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="nav-contact">Contact</a>
+    </nav>
   </header>
 
   <main class="wrap">
@@ -42,24 +46,67 @@
       </p>
     </section>
 
-    <section>
-      <h2>What I'm building</h2>
+    <section id="projects">
+      <h2>Proof: APIs I've built, tested and measured</h2>
+      <p class="lead small">Each project backs up the claim above: the problem it solves, how I built it, the hardest part and the numbers from real runs.</p>
+
+      <article class="card project">
+        <h3><a href="https://github.com/tousif9/fastapi-task-api">Task API with an LLM triage endpoint</a></h3>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Turn a messy note into a clean task that other software can rely on, even when the AI model misbehaves.</dd>
+          <dt>How I built it</dt>
+          <dd>FastAPI and PostgreSQL in Docker. Storage moved from memory to SQLite to Postgres by changing one file. The model sits behind three environment variables, so it can be swapped without code changes.</dd>
+          <dt>Hardest part</dt>
+          <dd>Models return broken JSON and time out. Every answer is checked against a strict schema, repaired once, then quarantined if it still fails. I replaced the SDK's hidden retries with my own policy.</dd>
+          <dt>Proof</dt>
+          <dd><span class="num">8/8</span> on my hand-labelled eval · <span class="num">64</span> tests · a wrong API key fails in <span class="num">0.31 s</span> with a clear 502 · search went from <span class="num">46.562 ms</span> to <span class="num">0.165 ms</span> on 200,004 rows</dd>
+        </dl>
+        <p class="repo">View the code on GitHub →</p>
+      </article>
+
+      <article class="card project">
+        <h3><a href="https://github.com/tousif9/supabase-auth-api">Auth API with Supabase</a></h3>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Only logged-in users should reach private routes, and every failure needs a clear, honest answer.</dd>
+          <dt>How I built it</dt>
+          <dd>FastAPI with Supabase Auth as the identity provider. The API never stores or hashes a password. One shared guard protects every private route.</dd>
+          <dt>Hardest part</dt>
+          <dd>Telling the cases apart: not logged in (401), not allowed (403), too many tries (429 after 5 failed logins) and Supabase down (503), so a user is never blamed for a server problem.</dd>
+          <dt>Proof</dt>
+          <dd><span class="num">60</span> automated tests cover every one of those cases against a fake Supabase server, with no network needed</dd>
+        </dl>
+        <p class="repo">View the code on GitHub →</p>
+      </article>
+
+      <article class="card project">
+        <h3><a href="https://github.com/tousif9/polite-scraper">Polite scraper</a></h3>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Collect data from a website without overloading it, and never report a broken run as a success.</dd>
+          <dt>How I built it</dt>
+          <dd>Python with Requests, Beautiful Soup and Pydantic: fetch, extract, normalise, validate, store and report.</dd>
+          <dt>Hardest part</dt>
+          <dd>Being polite and honest at once: a 1-second gap, a 10-second timeout, one careful retry (never on a 404 or 403), a cache and a report that counts every failure.</dd>
+          <dt>Proof</dt>
+          <dd>Real run: <span class="num">63</span> requests in <span class="num">63.66 s</span> · rerun: <span class="num">0</span> requests in <span class="num">2.61 s</span> from the cache · a broken URL was skipped and reported while all <span class="num">60</span> books were saved · <span class="num">29</span> tests</dd>
+        </dl>
+        <p class="repo">View the code on GitHub →</p>
+      </article>
+
       <div class="card now">
         <p class="label">Capstone · in progress</p>
         <h3>Study Coach Agent</h3>
         <p>An AI agent that turns lecture slides into revision notes and runs the slides' code itself to fill in the outputs the slides leave out. Every line is labelled by where it came from.</p>
       </div>
-      <div class="card">
-        <h3><a href="https://github.com/tousif9/fastapi-task-api">Task API: PostgreSQL, Docker and an LLM endpoint</a></h3>
-        <p>FastAPI CRUD API whose storage moved from memory to SQLite to PostgreSQL by changing one file. It now has an AI triage endpoint that scored <span class="num">8/8</span> on my eval. <span class="num">64</span> tests. A search index took a query from <span class="num">46.562 ms</span> to <span class="num">0.165 ms</span>.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/tousif9/supabase-auth-api">Auth API with Supabase</a></h3>
-        <p>Sign up, log in and protected routes guarded by one reusable token check, with 403 and 429 cases. <span class="num">60</span> tests.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/tousif9/polite-scraper">Polite scraper</a></h3>
-        <p>60 book pages to schema-validated JSON, politely: it identifies itself, waits, caches and reports every run. A rerun makes <span class="num">0</span> requests.</p>
+
+      <div class="cta">
+        <p><b>Hiring a junior backend engineer?</b> I'd like to hear what you're building.</p>
+        <p class="actions">
+          <a class="button" href="https://cal.com/tousif-akhand-wma1vx/15min">Book a 15-minute call</a>
+          <a class="button ghost" href="#contact">Send me a message</a>
+        </p>
       </div>
     </section>
 
@@ -91,7 +138,7 @@
   </main>
 
   <footer class="wrap">
-    <p>© 2026 Tousif Akhand · Kuching, Sarawak</p>
+    <p>© 2026 Tousif Akhand · Kuching, Sarawak · <a href="mailto:tousifakhand10@gmail.com">tousifakhand10@gmail.com</a></p>
   </footer>
 
   <script>
