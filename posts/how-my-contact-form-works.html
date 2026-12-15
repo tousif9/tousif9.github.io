@@ -30,34 +30,16 @@
     <p>For the backend I use <b>Web3Forms</b>, a hosted form service with a free plan of 250 messages a month. I didn't write its server. My work was wiring my page to it correctly and handling every answer it can give.</p>
 
     <h2>How the data flows</h2>
-    <svg class="flow" viewBox="0 0 712 190" role="img" aria-label="Your browser sends the form as JSON to api.web3forms.com, which emails it to my Gmail and sends a success answer back to the browser.">
-      <defs>
-        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#047857"/></marker>
-      </defs>
-      <g font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">
-        <rect x="4" y="40" width="170" height="70" rx="10" fill="#fff" stroke="#047857" stroke-width="2"/>
-        <text x="89" y="70" font-weight="700">Your browser</text>
-        <text x="89" y="92" font-size="12" fill="#475569">my page + my JavaScript</text>
-
-        <rect x="271" y="40" width="170" height="70" rx="10" fill="#fff" stroke="#047857" stroke-width="2"/>
-        <text x="356" y="70" font-weight="700">Web3Forms server</text>
-        <text x="356" y="92" font-size="12" fill="#475569">the backend</text>
-
-        <rect x="538" y="40" width="170" height="70" rx="10" fill="#fff" stroke="#047857" stroke-width="2"/>
-        <text x="623" y="70" font-weight="700">My Gmail inbox</text>
-        <text x="623" y="92" font-size="12" fill="#475569">where I read it</text>
-
-        <line x1="176" y1="62" x2="268" y2="62" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
-        <text x="222" y="30" font-size="12">1. HTTPS POST</text>
-        <text x="222" y="46" font-size="12">(JSON)</text>
-
-        <line x1="443" y1="75" x2="535" y2="75" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
-        <text x="489" y="60" font-size="12">2. email</text>
-
-        <path d="M356,112 L356,150 L89,150 L89,114" fill="none" stroke="#047857" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-        <text x="222" y="172" font-size="12">3. answer: {"success": true, "message": ...}</text>
-      </g>
-    </svg>
+    <figure class="flow" aria-label="Your browser sends the form as JSON to the Web3Forms server, which emails it to my Gmail inbox and sends a success answer back to the browser.">
+      <div class="flow-row">
+        <div class="flow-box"><b>Your browser</b><span>my page + my JavaScript</span></div>
+        <div class="flow-arrow"><span>1. HTTPS POST (JSON)</span></div>
+        <div class="flow-box"><b>Web3Forms server</b><span>the backend</span></div>
+        <div class="flow-arrow"><span>2. email</span></div>
+        <div class="flow-box"><b>My Gmail inbox</b><span>where I read it</span></div>
+      </div>
+      <figcaption class="flow-back">3. The server answers your browser: <code>{"success": true, "message": "..."}</code></figcaption>
+    </figure>
     <ol>
       <li><b>Your browser checks the form first.</b> The name, email and message are required, and the email must look like an email. If something is missing, nothing is sent.</li>
       <li><b>My JavaScript takes over.</b> It stops the normal page reload and turns the fields into one JSON object. It also adds three hidden fields: my <b>access key</b>, the email subject and the sender name.</li>
