@@ -324,3 +324,17 @@ footer a { color: var(--green); display: inline-block; padding: 4px 0; }
 @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
   .mobile-cta.auto { transition: none; }
 }
+
+/* ---------- Hardening review fixes (Shahriar's feedback, 16 Dec 2026) ---------- */
+/* Long text with no spaces must wrap, never widen the form (seen on iPhone Safari) */
+.contact { min-width: 0; max-width: 100%; }
+.contact input, .contact textarea { width: 100%; max-width: 100%; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+.form-status { overflow-wrap: anywhere; }
+/* Bigger, better-spaced tap targets for thumbs */
+.card.project summary { padding: 11px 0; }
+@media (max-width: 600px) {
+  .card.project { margin-bottom: 20px; }
+  .proof-strip { gap: 12px; }
+  .links { gap: 24px; }
+  .links a { padding: 6px 0; }
+}
