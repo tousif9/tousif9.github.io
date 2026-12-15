@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a web address finds my site · Tousif Akhand</title>
+  <meta name="description" content="What DNS does, what a CNAME record is and what happens between typing tousif9.github.io and the page arriving.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="wrap">
+    <a href="../" aria-label="Tousif Akhand, home"><img src="../assets/logo-wordmark.svg" alt="Tousif Akhand" class="logo" width="187" height="32"></a>
+  </header>
+
+  <main class="wrap post">
+    <p class="status">15 December 2026 · 4 min read</p>
+    <h1>How a web address finds my site</h1>
+    <p class="lead">What DNS does, what a CNAME record is and what actually happens between someone typing <code>tousif9.github.io</code> and my page arriving.</p>
+
+    <h2>Computers don't use names</h2>
+    <p>To begin with, computers on the internet find each other by number, not by name. Every server has an IP address, a string of digits like <code>192.0.2.1</code>. Nobody wants to remember that, so we use names like <code>tousif9.github.io</code>. DNS, the Domain Name System, is the internet's contacts list: you give it a name and it gives back the number. That is its whole job.</p>
+
+    <h2>What happens when you type my address</h2>
+    <p>Say you type <code>tousif9.github.io</code> and press Enter. Before anything loads, your browser needs my site's IP address. Four kinds of servers may help it find one:</p>
+    <ol>
+      <li><b>Check the memory first.</b> Your browser and your computer remember recent answers. If you visited my site an hour ago, the number may already be saved and the lookup ends here.</li>
+      <li><b>Ask the resolver.</b> If not, your computer asks a <b>recursive resolver</b>. It's usually run by your internet provider, or it's a public one like Cloudflare's 1.1.1.1. The resolver does the asking around for you.</li>
+      <li><b>The root nameserver</b> doesn't know my address. However, it knows who handles names ending in <code>.io</code>. It points the resolver there.</li>
+      <li><b>The TLD nameserver</b> for <code>.io</code> doesn't know my address either. It knows which nameserver is in charge of <code>github.io</code>. It points the resolver to the nameserver GitHub uses for <code>github.io</code>.</li>
+      <li><b>The authoritative nameserver</b> is the one GitHub uses for <code>github.io</code>. It holds the real <b>records</b> for <code>github.io</code>, so it is the final source of truth. It answers with an <b>A record</b>: the name <code>tousif9.github.io</code> and the IP address where my site lives.</li>
+      <li><b>The response</b> goes back to your computer, which saves it for a while. That time limit is called the TTL. Then your browser connects to that IP address and asks for my page.</li>
+    </ol>
+    <p>All of this usually takes a fraction of a second. Moreover, because answers are saved at every step, most lookups never go all the way to the root.</p>
+    <p>DNS only finds the address. The padlock in your browser is a separate step: GitHub Pages gives my site an HTTPS certificate automatically, so after DNS finds the server, the connection is encrypted.</p>
+
+    <h2>What a CNAME record is</h2>
+    <p>An A record says "this name lives at this number." A <b>CNAME record</b> says "this name is another name for that name." It's an alias. It always points to another name, never straight to an IP address.</p>
+    <p>Here's how I would use one. If I bought <code>tousifakhand.com</code> one day, I could add this record at the company that sells me the domain:</p>
+    <p><code>www.tousifakhand.com</code> &nbsp;CNAME&nbsp; <code>tousif9.github.io</code></p>
+    <p>When someone visits <code>www.tousifakhand.com</code>, the resolver finds the alias and goes on to look up <code>tousif9.github.io</code>, then gets GitHub's IP address. Furthermore, if GitHub ever moves my site to a new IP address, my record still works, because it points to a name GitHub controls rather than a number I would have to update. One rule to remember: a name that has a CNAME can't have any other records of its own.</p>
+
+    <h2>Why I wanted to understand this</h2>
+    <p>My site runs on a free GitHub Pages address today. When I connect my own domain later, I want to know what I am changing and why, rather than copying settings from a guide and hoping they work.</p>
+
+    <p class="links"><a href="../">← Back to home</a></p>
+  </main>
+
+  <footer class="wrap">
+    <p>© 2026 Tousif Akhand</p>
+  </footer>
+</body>
+</html>
