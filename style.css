@@ -283,3 +283,44 @@ footer a { color: var(--green); display: inline-block; padding: 4px 0; }
   .logo { height: 26px; }
   .site-nav .nav-contact { padding: 6px 10px; font-size: 14px; }
 }
+
+/* ---------- Design review fixes (Ahnaf's feedback, 16 Dec 2026) ---------- */
+
+/* Best evidence right under the headline */
+.proof-strip { list-style: none; padding: 0; margin: 4px 0 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.proof-strip a { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-decoration: none; color: var(--muted); font-size: 14px; line-height: 1.35; }
+.proof-strip a:hover { border-color: var(--green); }
+.proof-strip .big { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; font-weight: 400; color: var(--green); line-height: 1.1; }
+
+/* Project cards: problem, proof chips, then the story behind a tap */
+.card.project .problem { margin: 0 0 10px; font-size: 16px; color: var(--ink); }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { font-size: 14px; line-height: 1.35; padding: 4px 10px; border-radius: 999px; background: #ECF5F1; color: var(--ink); }
+.card.project details { position: relative; z-index: 1; margin-top: 12px; font-size: 15px; }
+.card.project summary { cursor: pointer; font-weight: 600; color: var(--green); padding: 6px 0; }
+.card.project details p { margin: 6px 0 0; color: var(--ink); }
+
+/* Phones: booking stays one tap away while you scroll */
+.mobile-cta { display: none; }
+@media (max-width: 600px) {
+  .proof-strip { grid-template-columns: 1fr; }
+  .proof-strip a { flex-direction: row; align-items: center; gap: 12px; padding: 10px 12px; }
+  .proof-strip .big { font-size: 22px; min-width: 64px; }
+  .mobile-cta {
+    display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(250, 250, 247, 0.96); border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+  }
+  .mobile-cta .button { flex: 1; text-align: center; padding: 11px 10px; }
+  .mobile-cta .button.ghost { flex: 0 0 auto; padding: 9px 16px; }
+  body:has(.mobile-cta) { padding-bottom: 76px; }
+}
+
+@media (max-width: 600px) {
+  .mobile-cta.auto { transform: translateY(110%); transition: transform 0.2s ease; }
+  .mobile-cta.auto.show { transform: none; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .mobile-cta.auto { transition: none; }
+}

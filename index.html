@@ -40,7 +40,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2026-12-16d">
+  <link rel="stylesheet" href="style.css?v=2026-12-16e">
 </head>
 <body>
   <header class="wrap site-header">
@@ -60,6 +60,11 @@
         <a class="button" href="https://cal.com/tousif-akhand-wma1vx/15min">Book a 15-minute call</a>
         <a class="button ghost" href="#contact">Send me a message</a>
       </p>
+      <ul class="proof-strip" aria-label="Highlights">
+        <li><a href="https://github.com/tousif9/fastapi-task-api"><span class="big">8/8</span><span>AI triage eval passed, with schema checks and retries</span></a></li>
+        <li><a href="https://github.com/tousif9/fastapi-task-api"><span class="big">64</span><span>automated tests on my Task API (60 more on Auth)</span></a></li>
+        <li><a href="https://github.com/tousif9/fastapi-task-api"><span class="big">280×</span><span>faster search with an index: 46.6 ms to 0.165 ms</span></a></li>
+      </ul>
       <p class="links">
         <a href="https://www.linkedin.com/in/tousif-akhand-19114a2b9/">LinkedIn</a>
         <a href="https://github.com/tousif9">GitHub</a>
@@ -69,50 +74,41 @@
 
     <section id="projects">
       <h2>Proof: APIs I've built, tested and measured</h2>
-      <p class="lead small">Each project backs up the claim above: the problem it solves, how I built it, the hardest part and the numbers from real runs.</p>
+      <p class="lead small">Each project backs up the claim above with numbers from real runs. Tap a card for the code, or open "How I built it" for the story.</p>
 
       <article class="card project">
         <h3><a href="https://github.com/tousif9/fastapi-task-api">Task API with an LLM triage endpoint</a></h3>
-        <dl>
-          <dt>Problem</dt>
-          <dd>Turn a messy note into a clean task that other software can rely on, even when the AI model misbehaves.</dd>
-          <dt>How I built it</dt>
-          <dd>FastAPI and PostgreSQL in Docker. Storage moved from memory to SQLite to Postgres by changing one file. The model sits behind three environment variables, so it can be swapped without code changes.</dd>
-          <dt>Hardest part</dt>
-          <dd>Models return broken JSON and time out. Every answer is checked against a strict schema, repaired once, then quarantined if it still fails. I replaced the SDK's hidden retries with my own policy.</dd>
-          <dt>Proof</dt>
-          <dd><span class="num">8/8</span> on my hand-labelled eval · <span class="num">64</span> tests · a wrong API key fails in <span class="num">0.31 s</span> with a clear 502 · search went from <span class="num">46.562 ms</span> to <span class="num">0.165 ms</span> on 200,004 rows</dd>
-        </dl>
+        <p class="problem">Turn a messy note into a clean task that other software can rely on, even when the AI model misbehaves.</p>
+        <ul class="chips" aria-label="Proof"><li><span class="num">8/8</span> on my hand-labelled eval</li><li><span class="num">64</span> tests</li><li>a wrong API key fails in <span class="num">0.31 s</span> with a clear 502</li><li>search went from <span class="num">46.562 ms</span> to <span class="num">0.165 ms</span> on 200,004 rows</li></ul>
+        <details>
+          <summary>How I built it and the hardest part</summary>
+          <p><b>How I built it.</b> FastAPI and PostgreSQL in Docker. Storage moved from memory to SQLite to Postgres by changing one file. The model sits behind three environment variables, so it can be swapped without code changes.</p>
+          <p><b>Hardest part.</b> Models return broken JSON and time out. Every answer is checked against a strict schema, repaired once, then quarantined if it still fails. I replaced the SDK's hidden retries with my own policy.</p>
+        </details>
         <p class="repo">View the code on GitHub →</p>
       </article>
 
       <article class="card project">
         <h3><a href="https://github.com/tousif9/supabase-auth-api">Auth API with Supabase</a></h3>
-        <dl>
-          <dt>Problem</dt>
-          <dd>Only logged-in users should reach private routes, and every failure needs a clear, honest answer.</dd>
-          <dt>How I built it</dt>
-          <dd>FastAPI with Supabase Auth as the identity provider. The API never stores or hashes a password. One shared guard protects every private route.</dd>
-          <dt>Hardest part</dt>
-          <dd>Telling the cases apart: not logged in (401), not allowed (403), too many tries (429 after 5 failed logins) and Supabase down (503), so a user is never blamed for a server problem.</dd>
-          <dt>Proof</dt>
-          <dd><span class="num">60</span> automated tests cover every one of those cases against a fake Supabase server, with no network needed</dd>
-        </dl>
+        <p class="problem">Only logged-in users should reach private routes, and every failure needs a clear, honest answer.</p>
+        <ul class="chips" aria-label="Proof"><li><span class="num">60</span> automated tests cover every one of those cases against a fake Supabase server, with no network needed</li></ul>
+        <details>
+          <summary>How I built it and the hardest part</summary>
+          <p><b>How I built it.</b> FastAPI with Supabase Auth as the identity provider. The API never stores or hashes a password. One shared guard protects every private route.</p>
+          <p><b>Hardest part.</b> Telling the cases apart: not logged in (401), not allowed (403), too many tries (429 after 5 failed logins) and Supabase down (503), so a user is never blamed for a server problem.</p>
+        </details>
         <p class="repo">View the code on GitHub →</p>
       </article>
 
       <article class="card project">
         <h3><a href="https://github.com/tousif9/polite-scraper">Polite scraper</a></h3>
-        <dl>
-          <dt>Problem</dt>
-          <dd>Collect data from a website without overloading it, and never report a broken run as a success.</dd>
-          <dt>How I built it</dt>
-          <dd>Python with Requests, Beautiful Soup and Pydantic: fetch, extract, normalise, validate, store and report.</dd>
-          <dt>Hardest part</dt>
-          <dd>Being polite and honest at once: a 1-second gap, a 10-second timeout, one careful retry (never on a 404 or 403), a cache and a report that counts every failure.</dd>
-          <dt>Proof</dt>
-          <dd>Real run: <span class="num">63</span> requests in <span class="num">63.66 s</span> · rerun: <span class="num">0</span> requests in <span class="num">2.61 s</span> from the cache · a broken URL was skipped and reported while all <span class="num">60</span> books were saved · <span class="num">29</span> tests</dd>
-        </dl>
+        <p class="problem">Collect data from a website without overloading it, and never report a broken run as a success.</p>
+        <ul class="chips" aria-label="Proof"><li>Real run: <span class="num">63</span> requests in <span class="num">63.66 s</span></li><li>rerun: <span class="num">0</span> requests in <span class="num">2.61 s</span> from the cache</li><li>a broken URL was skipped and reported while all <span class="num">60</span> books were saved</li><li><span class="num">29</span> tests</li></ul>
+        <details>
+          <summary>How I built it and the hardest part</summary>
+          <p><b>How I built it.</b> Python with Requests, Beautiful Soup and Pydantic: fetch, extract, normalise, validate, store and report.</p>
+          <p><b>Hardest part.</b> Being polite and honest at once: a 1-second gap, a 10-second timeout, one careful retry (never on a 404 or 403), a cache and a report that counts every failure.</p>
+        </details>
         <p class="repo">View the code on GitHub →</p>
       </article>
 
@@ -158,6 +154,11 @@
       <p class="fallback">Prefer email? <a href="mailto:tousifakhand10@gmail.com">tousifakhand10@gmail.com</a></p>
     </section>
   </main>
+
+  <nav class="mobile-cta" aria-label="Contact Tousif">
+    <a class="button" href="https://cal.com/tousif-akhand-wma1vx/15min">Book a 15-min call</a>
+    <a class="button ghost" href="#contact">Message</a>
+  </nav>
 
   <footer class="wrap">
     <p>© 2026 Tousif Akhand · Kuching, Sarawak · <a href="mailto:tousifakhand10@gmail.com">tousifakhand10@gmail.com</a></p>
@@ -223,6 +224,22 @@
         button.disabled = false;
       }
     });
+  </script>
+
+  <script>
+    // Phones: show the booking bar only when the hero buttons and the contact form are both off screen.
+    (() => {
+      const bar = document.querySelector(".mobile-cta");
+      const watched = [document.querySelector(".hero .actions"), document.getElementById("contact")].filter(Boolean);
+      if (!bar || !("IntersectionObserver" in window)) return;   // without it, the bar simply stays visible
+      const onScreen = new Set();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+        bar.classList.toggle("show", onScreen.size === 0);
+      });
+      bar.classList.add("auto");
+      watched.forEach((el) => io.observe(el));
+    })();
   </script>
 </body>
 </html>
