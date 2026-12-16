@@ -4,6 +4,10 @@ Source of my portfolio site, live at **https://tousif9.github.io**.
 
 Plain HTML, CSS and a little JavaScript, hosted free on GitHub Pages. No framework and no build step: every push to `main` is live within a minute or two.
 
+## Adding the next project
+
+The steps and a copy-paste card template are in [ADD-A-CASE.md](ADD-A-CASE.md). Next up: the Embeddable Widget & Lead-Capture Platform.
+
 ## What's in it
 
 | File | What it does |
