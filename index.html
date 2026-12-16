@@ -77,6 +77,18 @@
       <p class="lead small">Each project backs up the claim above with numbers from real runs. Tap a card for the code, or open "How I built it" for the story.</p>
 
       <article class="card project">
+        <h3><a href="https://github.com/tousif9/flyrank-capstone-widgetplatform" target="_blank" rel="noopener noreferrer">Embeddable widget and lead-capture platform</a></h3>
+        <p class="problem">A form on a customer's website has to accept input from anyone on the internet without breaking or being abused.</p>
+        <ul class="chips" aria-label="Proof"><li><span class="num">8/8</span> acceptance probes passed on a clean CI runner</li><li><span class="num">53</span> tests</li><li>a burst was cut off with <span class="num">429</span> after 5 requests while another widget still got through</li><li>geo lookup fell back from provider A to B to none without losing a submission</li><li>a failing email never blocked a submission: saved at once, then <span class="num">4</span> retries and an alert</li></ul>
+        <details>
+          <summary>How I built it and the hardest part</summary>
+          <p><b>How I built it.</b> FastAPI, PostgreSQL and a background worker in Docker Compose. One script tag embeds the widget on any site, and each customer's API key only ever sees its own widgets and submissions.</p>
+          <p><b>Hardest part.</b> Keeping slow or failing services out of the visitor's way. Geo lookups have a 1.5-second timeout and can only make a row poorer, never fail it. Email goes into a job written in the same transaction as the submission, so the worker retries it later. My first clean-machine CI run also failed because the API answered HEAD requests with 405. I added HEAD support to the public routes, with a test.</p>
+        </details>
+        <p class="repo">View the code on GitHub →</p>
+      </article>
+
+      <article class="card project">
         <h3><a href="https://github.com/tousif9/fastapi-task-api" target="_blank" rel="noopener noreferrer">Task API with an LLM triage endpoint</a></h3>
         <p class="problem">Turn a messy note into a clean task that other software can rely on, even when the AI model misbehaves.</p>
         <ul class="chips" aria-label="Proof"><li><span class="num">8/8</span> on my hand-labelled eval</li><li><span class="num">64</span> tests</li><li>a wrong API key fails in <span class="num">0.31 s</span> with a clear 502</li><li>search went from <span class="num">46.562 ms</span> to <span class="num">0.165 ms</span> on 200,004 rows</li></ul>
