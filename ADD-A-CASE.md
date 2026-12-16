@@ -35,11 +35,17 @@
 </article>
 ```
 
+## Added so far
+
+| Date | Case | How it went |
+| --- | --- | --- |
+| 16 Dec 2026 | Embeddable Widget & Lead-Capture Platform | Added the same day this note was written: I gave this file to my Claude Project, it followed the steps and the card went live after one review. |
+
 ## Next case (named)
 
-**Embeddable Widget & Lead-Capture Platform**: https://github.com/tousif9/flyrank-capstone-widgetplatform
+**AI Decision Flow**: https://github.com/tousif9/ai-decision-flow
 
-- **Problem:** a form on a customer's website has to accept input from anyone on the internet without breaking or being abused.
-- **What I did:** FastAPI, PostgreSQL and a background worker in Docker; one `<script>` tag embeds the widget on any site.
-- **What came of it (from the repo's EVIDENCE.md):** 6/6 acceptance probes passing on a clean CI runner, 53 tests, a burst cut off with 429 while other visitors still got through, geo lookup falling back from provider A to B to none, a failing email never blocking a submission.
-- **Reminder:** calendar event "Add Widget Platform case study to tousif9.github.io", **Saturday 19 December 2026, 10:00**, plus a monthly "Portfolio: add my newest project" reminder on the first Saturday of every month.
+- **Problem:** people want to chain AI yes/no decisions into a workflow, and a flaky model or a missing key must not leave a run stuck or half-done.
+- **What I did:** Next.js with React Flow for the visual editor, Inngest for durable step-by-step runs, a strict schema check on every model answer with one repair attempt.
+- **What came of it (from the repo README):** 35 tests, a missing API key fails at once with no retry, an unreachable model is retried 3 times and then the run fails cleanly, with logs and history per run.
+- **Reminder:** calendar event "Add AI Decision Flow case study to tousif9.github.io", **Saturday 19 December 2026, 10:00**, plus the monthly "Portfolio: add my newest project" reminder on the first Saturday of every month (from 2 January 2027).
