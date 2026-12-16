@@ -6,7 +6,7 @@ Plain HTML, CSS and a little JavaScript, hosted free on GitHub Pages. No framewo
 
 ## Adding the next project
 
-The steps and a copy-paste card template are in [ADD-A-CASE.md](ADD-A-CASE.md). The latest card added is the Embeddable Widget & Lead-Capture Platform.
+The steps and a copy-paste card template are in [ADD-A-CASE.md](ADD-A-CASE.md). The latest card added is the Embeddable Widget & Lead-Capture Platform; next up is AI Decision Flow.
 
 ## What's in it
 
